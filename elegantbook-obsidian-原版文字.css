@@ -1,0 +1,475 @@
+/*
+ * ElegantBook v4.5 · Chinese manual (Windows / XeLaTeX / newtx)
+ * Enable under Settings → Appearance → CSS snippets. Applies to all notes
+ * in Reading View and Live Preview. Edit the --eb-* variables below to tune.
+ * Exact Latin text requires locally installed TeX Gyre TermesX OTF faces.
+ * MathJax keeps its own fonts and layout.
+ * Uses the compact paragraph spacing and native font weights of the reference PDF.
+ * For an explicit blank line anywhere, put <div class="elegantbook-blank"></div>
+ * on its own line between blank Markdown lines.
+ */
+
+@font-face {
+  font-family: "ElegantBook CJK";
+  src: local("SimSun"), local("宋体"), local("Songti SC"), local("Noto Serif CJK SC");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ElegantBook CJK";
+  src: local("SimHei"), local("黑体"), local("Heiti SC Medium"),
+    local("Noto Sans CJK SC Bold");
+  font-weight: 600 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ElegantBook CJK";
+  src: local("KaiTi"), local("楷体"), local("Kaiti SC Regular"), local("STKaiti");
+  font-weight: 400;
+  font-style: italic;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview) {
+  /* Source ratios from 10 pt type, 15.6 pt baselines, 20 pt indent. */
+  --eb-size: var(--font-text-size, 16px);
+  --eb-leading: 1.56;
+  --eb-indent: 2em;
+  --eb-paragraph-gap: 0em;
+  --eb-ink: #000;
+  --eb-width: calc(var(--eb-size) * 48.369687);
+  --eb-blue: #3c71b7;
+  --eb-latin: "TeX Gyre TermesX", "TeX Gyre Termes X", "TeX Gyre Termes", "Times New Roman";
+  --eb-body: var(--eb-latin), "ElegantBook CJK", SimSun, "Songti SC", serif;
+  --eb-kai: var(--eb-latin), KaiTi, "Kaiti SC", STKaiti, var(--eb-body);
+  --eb-mono: "Latin Modern Mono", "LM Mono 10", Consolas, FangSong, "FangSong SC", monospace;
+  --eb-section-before: calc(var(--eb-size) * 1.575);
+  --eb-section-after: calc(var(--eb-size) * 1.035);
+  --eb-subsection-before: calc(var(--eb-size) * 1.4625);
+  --eb-subsection-after: calc(var(--eb-size) * 0.675);
+  --eb-chapter-after: calc(var(--eb-size) * 2.028);
+  --eb-math-gap: var(--eb-size);
+
+  --file-line-width: var(--eb-width);
+  --font-text: var(--eb-body);
+  --line-height-normal: var(--eb-leading);
+  --text-normal: var(--eb-ink);
+  --list-spacing: 0;
+  --h1-font: var(--eb-body);
+  --h2-font: var(--eb-body);
+  --h3-font: var(--eb-body);
+  --h4-font: var(--eb-body);
+  --h1-size: 1.728em;
+  --h2-size: 1.44em;
+  --h3-size: 1.2em;
+  --h4-size: 1.2em;
+  --h1-line-height: 1.6551;
+  --h2-line-height: 1.625;
+  --h3-line-height: 1.5167;
+  --h4-line-height: 1.5167;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h1-color: var(--eb-blue);
+  --h2-color: var(--eb-blue);
+  --h3-color: var(--eb-blue);
+  --h4-color: var(--eb-blue);
+}
+
+.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview) {
+  --eb-blue: #80abe3;
+  --eb-ink: #f5f5f5;
+}
+
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  font-family: var(--eb-body);
+  font-size: var(--eb-size);
+  font-weight: 400;
+  font-synthesis: none;
+  color: var(--eb-ink);
+  letter-spacing: normal;
+  line-height: var(--eb-leading);
+  line-break: strict;
+  text-rendering: auto;
+}
+
+.markdown-preview-view .markdown-preview-sizer > .el-p > p {
+  margin-block: 0;
+  text-indent: var(--eb-indent);
+  text-align: justify;
+}
+
+.markdown-preview-view .markdown-preview-sizer > .el-p + .el-p > p {
+  margin-block-start: var(--eb-paragraph-gap);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview) .elegantbook-blank {
+  display: block;
+  block-size: 1lh;
+}
+
+.markdown-preview-view .markdown-preview-sizer > .el-p > p:has(> :is(img, .image-embed):first-child) {
+  text-indent: 0;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line {
+  line-height: var(--eb-leading);
+  letter-spacing: normal;
+}
+
+/* CM6 keeps blank source lines editable. Indent the first visible prose
+   line after a blank line or rendered heading, without inserting spaces. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content
+  > :is(.cm-line:has(> br:only-child), .HyperMD-header)
+  + .cm-line:not([class*="HyperMD-"], :has(> :is(br, .cm-embed-block, .internal-embed))) {
+  text-indent: var(--eb-indent);
+}
+
+:is(.markdown-preview-view .markdown-preview-sizer h1,
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-1) {
+  text-align: center;
+  border: 0;
+}
+
+.markdown-preview-view .markdown-preview-sizer :is(h1, h2, h3, h4),
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header {
+  letter-spacing: normal;
+}
+
+.markdown-preview-view .markdown-preview-sizer h1 {
+  margin-block: var(--eb-section-before) var(--eb-chapter-after);
+}
+
+.markdown-preview-view .markdown-preview-sizer h2 {
+  margin-block: var(--eb-section-before) var(--eb-section-after);
+}
+
+.markdown-preview-view .markdown-preview-sizer :is(h3, h4) {
+  margin-block: var(--eb-subsection-before) var(--eb-subsection-after);
+}
+
+/* Keep editor heading spacing inside line boxes so cursor positions track. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 {
+  line-height: var(--h1-line-height);
+  padding-block: var(--eb-section-before) var(--eb-chapter-after);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-2 {
+  line-height: var(--h2-line-height);
+  padding-block: var(--eb-section-before) var(--eb-section-after);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:is(.HyperMD-header-3, .HyperMD-header-4) {
+  line-height: var(--h3-line-height);
+  padding-block: var(--eb-subsection-before) var(--eb-subsection-after);
+}
+
+.markdown-preview-view .markdown-preview-sizer :is(p, li, blockquote) :is(strong, b),
+.markdown-source-view.mod-cm6.is-live-preview .callout-content :is(strong, b),
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-header, .HyperMD-codeblock)
+  .cm-strong:not(.cm-formatting, .cm-inline-code) {
+  font-family: var(--eb-body);
+  font-weight: 700;
+  color: var(--eb-ink);
+  -webkit-text-stroke: 0.42px currentColor;
+}
+
+.markdown-preview-view :is(blockquote, .callout-content),
+.markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-quote, .callout-content) {
+  font-family: var(--eb-kai);
+}
+
+.markdown-preview-view :is(code, pre),
+.markdown-source-view.mod-cm6.is-live-preview :is(.cm-inline-code, .HyperMD-codeblock) {
+  font-family: var(--eb-mono);
+}
+
+.markdown-preview-view .markdown-preview-sizer pre {
+  border: 1px solid var(--eb-blue);
+  border-radius: 0;
+  background: var(--background-primary);
+}
+
+/* ElegantBook listings palette for Prism and the live editor. */
+:is(.markdown-preview-view .markdown-preview-sizer pre,
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock) {
+  --eb-code-wine: #800000;
+  --eb-code-plum: #be1453;
+  --code-comment: #808080;
+  --code-normal: var(--eb-ink);
+  --code-keyword: var(--eb-code-wine);
+  --code-function: var(--eb-code-wine);
+  --code-important: var(--eb-code-plum);
+  --code-tag: var(--eb-code-plum);
+  --code-punctuation: var(--code-normal);
+  --code-operator: var(--code-normal);
+  --code-value: var(--code-normal);
+  --code-string: var(--code-normal);
+  --code-property: var(--code-normal);
+  color: var(--code-normal);
+}
+
+.theme-dark :is(.markdown-preview-view .markdown-preview-sizer pre,
+    .markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock) {
+  --eb-code-wine: #ff9898;
+  --eb-code-plum: #f589b0;
+  --code-comment: #a0a0a0;
+}
+
+/* Obsidian draws the editable code fence as separate background pieces. */
+.markdown-source-view.mod-cm6.is-live-preview
+  :is(.HyperMD-codeblock-bg, .HyperMD-codeblock-begin-bg, .HyperMD-codeblock-end-bg) {
+  --code-border-width: 1px;
+  --code-border-color: var(--eb-blue);
+  --code-radius: 0;
+  --code-background: var(--background-primary);
+}
+
+.markdown-preview-view .markdown-preview-sizer :is(ul, ol) {
+  padding-inline-start: 2em;
+  margin-block: 0.4em;
+}
+
+.markdown-preview-view .markdown-preview-sizer li {
+  margin-block: 0;
+  padding-block: 0;
+}
+
+.markdown-preview-view .markdown-preview-sizer li::marker {
+  color: var(--eb-blue);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview)
+  :is(th, figcaption strong) {
+  color: var(--eb-blue);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview) figcaption {
+  margin-block-start: 0.3em;
+  text-align: center;
+}
+
+.markdown-preview-view .footnotes {
+  font-size: 0.8em;
+}
+
+
+/* Continue prose flush left after a standalone display equation. */
+.markdown-preview-view .markdown-preview-sizer
+  > :is(div.math-block, :has(> div.math-block))
+  + .el-p > p {
+  text-indent: 0;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-content
+  > :is(.math-block, :has(.math-block))
+  + .cm-line:has(> br:only-child)
+  + .cm-line:not([class*="HyperMD-"], :has(> :is(br, .cm-embed-block, .internal-embed))) {
+  text-indent: 0;
+}
+
+.markdown-preview-view .math-block {
+  margin-block: var(--eb-math-gap);
+  overflow-x: auto;
+}
+
+.markdown-preview-view .math-block > mjx-container[display="true"] {
+  margin-block: 0;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .math-block > mjx-container {
+  padding-block: var(--eb-math-gap);
+}
+
+
+/* ElegantBook v4.5 fancy theorem environments. */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview)
+  .callout:is([data-callout="definition"], [data-callout="theorem"],
+    [data-callout="lemma"], [data-callout="corollary"], [data-callout="axiom"],
+    [data-callout="postulate"], [data-callout="proposition"]) {
+  --callout-color: 255, 134, 24;
+  --eb-callout-mark: "♥";
+  position: relative;
+  overflow: visible;
+  border: 1px solid rgb(var(--callout-color));
+  border-radius: 3px;
+  background: rgba(var(--callout-color), 0.05);
+  margin-block: 1.25em 0.8em;
+  padding: 0 0.8em 0.65em;
+
+  > .callout-title {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+    margin-block: -0.65em 0.15em;
+    padding: 0.07em 0.45em;
+    vertical-align: top;
+    border-radius: 0;
+    background: rgb(var(--callout-color));
+    color: white;
+    font-family: var(--eb-body);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  > .callout-title > .callout-icon {
+    display: none;
+  }
+
+  > .callout-title > :is(.callout-title-inner, .callout-fold) {
+    color: inherit;
+  }
+
+  > .callout-content {
+    font-family: var(--eb-kai);
+  }
+
+  > .callout-content > p {
+    margin-block: 0;
+    text-indent: 0;
+  }
+
+  &:not(.is-collapsed) > .callout-content::after {
+    content: var(--eb-callout-mark) / "";
+    position: absolute;
+    inset-inline-end: 0.24em;
+    inset-block-end: 0.05em;
+    color: rgb(var(--callout-color));
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  &[data-callout="definition"] {
+    --callout-color: 0, 166, 82;
+    --eb-callout-mark: "♣";
+  }
+
+  &[data-callout="proposition"] {
+    --callout-color: 0, 174, 247;
+    --eb-callout-mark: "♠";
+  }
+}
+
+/* Wiki links inherit the text color, including links to missing notes. */
+.markdown-preview-view .markdown-preview-sizer a.internal-link,
+.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link {
+  color: inherit !important;
+  font-weight: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 80%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.16em;
+}
+
+.markdown-preview-view .markdown-preview-sizer a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6.is-live-preview
+  span.cm-hmd-internal-link:is(.is-unresolved, :has(.is-unresolved)),
+.markdown-source-view.mod-cm6.is-live-preview .is-unresolved span.cm-hmd-internal-link {
+  --link-unresolved-color: currentColor;
+  --link-unresolved-opacity: 1;
+  --link-unresolved-filter: none;
+  opacity: 1;
+  filter: none;
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link :is(.cm-underline, .is-unresolved),
+.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link .cm-underline:hover {
+  color: inherit !important;
+  opacity: 1;
+  filter: none;
+  text-decoration: none;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .is-unresolved:has(span.cm-hmd-internal-link) {
+  color: inherit !important;
+  opacity: 1;
+  filter: none;
+}
+
+.markdown-preview-view .markdown-preview-sizer a.internal-link:is(:hover, :focus-visible),
+.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link:hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-table-widget .table-wrapper {
+  margin-inline: auto;
+}
+
+/* Booktabs-style rules for Markdown tables, including the live table editor. */
+:is(.markdown-preview-view .markdown-preview-sizer table,
+    .markdown-source-view.mod-cm6.is-live-preview .cm-table-widget table,
+    .markdown-source-view.mod-cm6.is-live-preview .cm-html-embed table) {
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-row-background: transparent;
+  --table-row-background-hover: transparent;
+  --table-row-alt-background: transparent;
+  --table-column-alt-background: transparent;
+
+  border-collapse: collapse;
+  margin-inline: auto;
+  border: 0;
+  border-block: 1.2px solid var(--eb-ink);
+  border-radius: 0;
+
+  > :is(thead, tbody, tfoot),
+  > :is(thead, tbody, tfoot) > tr,
+  > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    border: 0;
+    background: transparent;
+  }
+
+  > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    text-align: center !important;
+  }
+
+  > thead > tr:last-child > :is(th, td) {
+    border-block-end: 0.75px solid var(--eb-ink);
+  }
+}
+
+/* ElegantBook example: an inline green label followed by regular prose. */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview)
+  .callout[data-callout="eb-example"] {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  margin-block: 0.8em;
+  padding: 0;
+  font-family: var(--eb-body);
+  text-indent: 0;
+
+  > .callout-title,
+  > .callout-title > .callout-title-inner {
+    display: inline;
+    padding: 0;
+    color: #00a652;
+    font-weight: 700;
+  }
+
+  > .callout-title {
+    margin-inline-end: 0.6em;
+  }
+
+  > .callout-title > .callout-icon {
+    display: none;
+  }
+
+  &:not(.is-collapsed) > .callout-content {
+    display: contents;
+    font-family: var(--eb-body);
+  }
+
+  > .callout-content > p:first-child {
+    display: inline;
+  }
+}
