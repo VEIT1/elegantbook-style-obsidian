@@ -26,22 +26,24 @@ CSS 调用系统已安装的字体。Windows 若已具备所列中文字体，�
 ## 样式
 
 - 章标题居中，节标题用蓝色。正文使用较宽的行距，阅读视图首行缩进两个字并留出段距。
-- 表格显示为居中三线表，代码块使用蓝色细框和 ElegantBook 风格的语法配色。
-- **双链**：ElegantBook 用 LaTeX 交叉引用。Obsidian 的双链沿用周围文字的颜色和字重，用细点线标出可点击的位置，==减少紫色链接对正文的干扰==。
+- 三线表整体居中，单元格文字也居中。代码块使用蓝色细框和 ElegantBook 风格的语法配色。
+- **双链**：ElegantBook 用 LaTeX 交叉引用。Obsidian 的双链沿用周围文字的颜色和字重，用较清晰的点状下划线标出可点击的位置。未解析的双链也跟随正文颜色，用短虚线区分。
 - 紧接行间公式的续文顶格。
 
 ## 写法示例
 
+[打开完整 Markdown 示例](examples.md)，包含 Callout、双链、图和三线表。
+
 定义、定理、命题分别用 `definition`、`theorem`、`proposition`。引理、推论、公理和公设分别用 `lemma`、`corollary`、`axiom`、`postulate`。编号写在标题里。
 
 ```markdown
-> [!definition] 定义 2.4（扩张）
-> 若 $\operatorname{Tr}_{\mathcal Y}(\sigma)=\rho$，则称 $\sigma$ 为 $\rho$ 的扩张。
+> [!definition] 定义 1.1（矩形）
+> 四个角都是直角的四边形叫作矩形。
 ```
 
 例题用 `eb-example`，题头为绿色，正文接在同一行。
 
 ```markdown
-> [!eb-example] 例 1.1.5　离散空间 $D$
-> 设 $X$ 是任一非空集。
+> [!eb-example] 例 1.5　计算矩形面积
+> 一个矩形长 8 厘米、宽 3 厘米，面积为 24 平方厘米。
 ```

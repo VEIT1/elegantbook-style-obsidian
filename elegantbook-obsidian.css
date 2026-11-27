@@ -367,36 +367,53 @@
   }
 }
 
-/* Wiki links follow the surrounding text and use a quiet underline. */
+/* Wiki links inherit the text color, including links to missing notes. */
 .markdown-preview-view .markdown-preview-sizer a.internal-link,
 .markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link {
-  color: inherit;
+  color: inherit !important;
   font-weight: inherit;
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
-  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 80%, transparent);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.16em;
 }
 
 .markdown-preview-view .markdown-preview-sizer a.internal-link.is-unresolved,
-.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link.is-unresolved {
+.markdown-source-view.mod-cm6.is-live-preview
+  span.cm-hmd-internal-link:is(.is-unresolved, :has(.is-unresolved)),
+.markdown-source-view.mod-cm6.is-live-preview .is-unresolved span.cm-hmd-internal-link {
+  --link-unresolved-color: currentColor;
+  --link-unresolved-opacity: 1;
+  --link-unresolved-filter: none;
   opacity: 1;
   filter: none;
   text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, currentColor 80%, transparent);
 }
 
-.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link .cm-underline,
+.markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link :is(.cm-underline, .is-unresolved),
 .markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link .cm-underline:hover {
-  color: inherit;
+  color: inherit !important;
+  opacity: 1;
+  filter: none;
   text-decoration: none;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .is-unresolved:has(span.cm-hmd-internal-link) {
+  color: inherit !important;
+  opacity: 1;
+  filter: none;
 }
 
 .markdown-preview-view .markdown-preview-sizer a.internal-link:is(:hover, :focus-visible),
 .markdown-source-view.mod-cm6.is-live-preview span.cm-hmd-internal-link:hover {
-  color: inherit;
   text-decoration-style: solid;
   text-decoration-color: currentColor;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-table-widget .table-wrapper {
+  margin-inline: auto;
 }
 
 /* Booktabs-style rules for Markdown tables, including the live table editor. */
@@ -411,6 +428,7 @@
   --table-column-alt-background: transparent;
 
   border-collapse: collapse;
+  margin-inline: auto;
   border: 0;
   border-block: 1.2px solid var(--eb-ink);
   border-radius: 0;
