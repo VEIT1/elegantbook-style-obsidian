@@ -2,13 +2,31 @@
 
 参考 ElegantBook 4.5 中文说明书的非官方 CSS 片段，适用于 Obsidian 的阅读视图和实时预览。
 
+
 [下载 CSS](elegantbook-obsidian.css) · [ElegantBook 原项目](https://github.com/ElegantLaTeX/ElegantBook) · [原项目许可证](https://github.com/ElegantLaTeX/ElegantBook/blob/master/License)
+
+
+实际做了 3 版，字体做了两版。
+原版是让 GPT 按照 ElegantBook 做的，但是不知道什么原因字体缩小就有股锯齿感。就改了一下字体。
+保留了原版，但是 Obsidian 里面字体好像细了一点，就让 GPT 加粗了一点
+
+主体由 GPT 直接根据 ElegantBook 生成，我再提要求进行更改：
+
+1. 标题格式、文字格式、尽量和 ElegantBook 保持了一致
+
+2. 添加了 ElegantBook 风格的 Callout 块
+
+3. 我不喜欢 Obsidian 的双链格式——紫色和正文格式不一致。看着不舒服，也一块改了
+
+4.表格也做成了三线表的形式
+
 
 ## 安装
 
 1. 把 `elegantbook-obsidian.css` 放进仓库的 `.obsidian/snippets/` 文件夹。
 2. 在 **设置 → 外观 → CSS 代码片段**中刷新并启用。已有旧版片段时，关闭旧版。
 3. 安装所需字体后，重新启动 Obsidian。想对照原版 PDF，可以使用浅色主题。
+
 
 ## 字体
 
