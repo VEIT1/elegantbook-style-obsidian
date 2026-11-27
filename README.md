@@ -6,6 +6,8 @@
 [下载 CSS](elegantbook-obsidian.css) · [ElegantBook 原项目](https://github.com/ElegantLaTeX/ElegantBook) · [原项目许可证](https://github.com/ElegantLaTeX/ElegantBook/blob/master/License)
 
 
+---
+
 实际做了 3 版，字体做了两版。
 原版是让 GPT 按照 ElegantBook 做的，但是不知道什么原因字体缩小就有股锯齿感。就改了一下字体。
 保留了原版，但是 Obsidian 里面字体好像细了一点，就让 GPT 加粗了一点
